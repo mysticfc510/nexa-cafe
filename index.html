@@ -3456,11 +3456,11 @@
     async function loadCloudEncryptedConfig(force = false) {
       const url = getFirestoreDocUrl();
       if (!url) return;
-      // 5-minute cache saves Firestore read quota when customers refresh
+      // 2-minute cache saves Firestore read quota when customers refresh
       if (!force) {
         try {
           const last = Number(localStorage.getItem(syncCacheKey) || 0);
-          if (last && (Date.now() - last) < 5 * 60 * 1000) return;
+          if (last && (Date.now() - last) < 2 * 60 * 1000) return;
         } catch {}
       }
       try {
