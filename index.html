@@ -2634,6 +2634,33 @@
     }
     .dirty-pill.show { display: inline-flex; }
 
+  
+    .editor-desc {
+      width: 100%;
+      height: 34px;
+      min-height: 34px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      resize: none;
+      overflow: hidden;
+      transition: height 0.2s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      outline: none;
+    }
+    .editor-desc:focus {
+      height: 92px;
+      overflow-y: auto;
+      resize: vertical;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
   </style>
 </head>
 
@@ -4343,6 +4370,7 @@
             <label class="upload-label">Upload<input type="file" accept="image/*" data-ed-file="${idx}" style="display:none;" /></label>
             <button type="button" class="toggle-pill del-img-btn" data-ed-clear-img="${idx}" title="Clear image">✕</button>
           </div>
+          <textarea class="editor-desc" rows="1" placeholder="Item description (click to expand & edit)..." data-ed-desc="${idx}" aria-label="Description">${esc(item.description || "")}</textarea>
           <div class="editor-card-bottom">
             <div style="display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:6px; width:100%;">
               <label style="font-size:10.5px;font-weight:700;color:var(--text-muted);">Marked Price (cut)<input type="number" min="0" value="${item.markedPrice || ""}" placeholder="e.g. 260" data-ed-marked="${idx}" style="margin-top:2px;" /></label>
@@ -4364,6 +4392,11 @@
         </div>`;
       }).join("");
       $("editorOutput").value = exportLine();
+      document.querySelectorAll("[data-ed-desc]").forEach(el => el.addEventListener("input", () => {
+        state.cfg.menu[el.dataset.edDesc].description = el.value;
+        setAdminDirty(true);
+        $("editorOutput").value = exportLine();
+      }));
       document.querySelectorAll("[data-ed-name]").forEach(el => el.addEventListener("input", () => { state.cfg.menu[el.dataset.edName].name = el.value; $("editorOutput").value = exportLine(); }));
       document.querySelectorAll("[data-ed-tag]").forEach(el => el.addEventListener("input", () => { state.cfg.menu[el.dataset.edTag].tag = el.value.trim(); $("editorOutput").value = exportLine(); }));
       document.querySelectorAll("[data-ed-img]").forEach(el => el.addEventListener("input", () => { state.cfg.menu[el.dataset.edImg].image = el.value.trim(); $("editorOutput").value = exportLine(); }));
